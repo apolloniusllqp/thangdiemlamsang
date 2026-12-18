@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 380px; padding: 12px; font-family: Arial, sans-serif; font-size: 13px; }
+    h3 { margin: 0 0 8px 0; color: #2c3e50; font-size: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .tab {
+      padding: 6px 10px; background: #ecf0f1; border: none;
+      border-radius: 4px; cursor: pointer; font-size: 12px;
+    }
+    .tab.active { background: #3498db; color: white; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label { display: block; margin: 6px 0 2px; }
+    input[type="number"], select {
+      width: 100%; padding: 5px; box-sizing: border-box; margin-bottom: 6px;
+    }
+    .checkbox-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+    .checkbox-row input { width: auto; margin: 0; }
+    .checkbox-row label { margin: 0; }
+    button.calc {
+      width: 100%; padding: 8px; background: #27ae60; color: white;
+      border: none; border-radius: 4px; cursor: pointer; font-size: 14px; margin-top: 8px;
+    }
+    button.calc:hover { background: #1e8449; }
+    .result {
+      margin-top: 10px; padding: 10px; background: #f8f9fa;
+      border-radius: 4px; font-size: 15px; font-weight: bold;
+      text-align: center; min-height: 20px;
+    }
+    .hint { font-size: 11px; color: #7f8c8d; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h3>Tính điểm lâm sàng</h3>
+
+  <div class="tabs">
+    <button class="tab" data-tab="abx">Kháng sinh</button>
+    <button class="tab active" data-tab="crcl">CrCl</button>
+    <button class="tab" data-tab="qsofa">qSOFA</button>
+    <button class="tab" data-tab="curb65">CURB-65</button>
+    <button class="tab" data-tab="chads">CHA2DS2-VASc</button>
+    <button class="tab" data-tab="hasbled">HAS-BLED</button>
+    <button class="tab" data-tab="improve">IMPROVE</button>
+    <button class="tab" data-tab="wells">Wells DVT</button>
+    <button class="tab" data-tab="nihss">NIHSS</button>
+    <button class="tab" data-tab="ats">ATS CAP</button>
+  </div>
+
+  <!-- CrCl -->
+  <div class="panel active" id="panel-crcl">
+    <label>Tuổi (năm)</label>
+    <input type="number" id="crcl-age">
+    <label>Cân nặng (kg)</label>
+    <input type="number" id="crcl-weight">
+    <label>Creatinin (µmol/L)</label>
+    <input type="number" id="crcl-creat">
+    <label>Giới tính</label>
+    <select id="crcl-sex">
+      <option value="1">Nam</option>
+      <option value="0.85">Nữ</option>
+    </select>
+    <button class="calc" data-calc="crcl">Tính CrCl</button>
+    <div class="result" id="result-crcl">---</div>
+  </div>
+
+  <!-- qSOFA -->
+  <div class="panel" id="panel-qsofa">
+    <div class="checkbox-row"><input type="checkbox" id="qsofa-rr"><label for="qsofa-rr">Nhịp thở ≥ 22 lần/phút</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="qsofa-mental"><label for="qsofa-mental">Rối loạn tri giác (GCS < 15)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="qsofa-bp"><label for="qsofa-bp">Huyết áp tâm thu ≤ 100 mmHg</label></div>
+    <button class="calc" data-calc="qsofa">Tính qSOFA</button>
+    <div class="result" id="result-qsofa">---</div>
+  </div>
+
+  <!-- CURB-65 -->
+  <div class="panel" id="panel-curb65">
+    <div class="checkbox-row"><input type="checkbox" id="curb-confusion"><label for="curb-confusion">Confusion (rối loạn ý thức)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="curb-urea"><label for="curb-urea">Urea > 7 mmol/L</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="curb-rr"><label for="curb-rr">Nhịp thở ≥ 30 lần/phút</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="curb-bp"><label for="curb-bp">SBP < 90 hoặc DBP ≤ 60 mmHg</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="curb-age"><label for="curb-age">Tuổi ≥ 65</label></div>
+    <button class="calc" data-calc="curb65">Tính CURB-65</button>
+    <div class="result" id="result-curb65">---</div>
+  </div>
+
+  <!-- CHA2DS2-VASc -->
+  <div class="panel" id="panel-chads">
+    <div class="checkbox-row"><input type="checkbox" id="chf"><label for="chf">Suy tim (CHF)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="htn"><label for="htn">Tăng huyết áp</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="age75"><label for="age75">Tuổi ≥ 75 (+2)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="dm"><label for="dm">Đái tháo đường</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="stroke"><label for="stroke">Tiền sử đột quỵ/TIA/TE (+2)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="vascular"><label for="vascular">Bệnh mạch máu</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="age65"><label for="age65">Tuổi 65–74 (+1)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="female"><label for="female">Giới nữ</label></div>
+    <div class="hint">Chỉ chọn 1 mức tuổi: 65–74 hoặc ≥ 75</div>
+    <button class="calc" data-calc="chads">Tính CHA2DS2-VASc</button>
+    <div class="result" id="result-chads">---</div>
+  </div>
+
+  <!-- HAS-BLED -->
+  <div class="panel" id="panel-hasbled">
+    <div class="checkbox-row"><input type="checkbox" id="hb-htn"><label for="hb-htn">Tăng huyết áp không kiểm soát (SBP > 160)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-renal"><label for="hb-renal">Suy thận</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-liver"><label for="hb-liver">Suy gan</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-stroke"><label for="hb-stroke">Tiền sử đột quỵ</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-bleed"><label for="hb-bleed">Tiền sử chảy máu</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-inr"><label for="hb-inr">INR không ổn định</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-elderly"><label for="hb-elderly">Tuổi > 65</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-drugs"><label for="hb-drugs">Thuốc nguy cơ chảy máu</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="hb-alcohol"><label for="hb-alcohol">Rượu bia</label></div>
+    <div class="hint">Suy thận + suy gan mỗi ý 1 điểm; thuốc + rượu mỗi ý 1 điểm</div>
+    <button class="calc" data-calc="hasbled">Tính HAS-BLED</button>
+    <div class="result" id="result-hasbled">---</div>
+  </div>
+
+  <!-- IMPROVE -->
+  <div class="panel" id="panel-improve">
+    <div class="checkbox-row"><input type="checkbox" id="imp-renal1"><label for="imp-renal1">Suy thận (GFR 30–59)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-male"><label for="imp-male">Giới nam</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-age40"><label for="imp-age40">Tuổi 40–80</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-cancer"><label for="imp-cancer">Ung thư hiện tại</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-rheum"><label for="imp-rheum">Bệnh thấp khớp</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-cvc"><label for="imp-cvc">Catheter TM trung tâm</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-icu"><label for="imp-icu">Nằm ICU/CCU</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-renal2"><label for="imp-renal2">Suy thận (GFR &lt;30)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-liver"><label for="imp-liver">Suy gan (INR &gt;1.5)</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-age85"><label for="imp-age85">Tuổi ≥85</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-plt"><label for="imp-plt">Tiểu cầu &lt;50 × 10⁹/L</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-bleed"><label for="imp-bleed">Chảy máu 3 tháng trước</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="imp-ulcer"><label for="imp-ulcer">Loét dạ dày-tá tràng hoạt động</label></div>
+    <div class="hint">Chỉ chọn 1 mức tuổi và 1 mức suy thận</div>
+    <button class="calc" data-calc="improve">Tính IMPROVE</button>
+    <div class="result" id="result-improve">---</div>
+  </div>
+
+  <!-- WELLS -->
+<div class="panel" id="panel-wells">
+  <div class="checkbox-row"><input type="checkbox" id="w-cancer"><label for="w-cancer">Ung thư hoạt động</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-paralysis"><label for="w-paralysis">Liệt/bất động chi dưới</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-bed"><label for="w-bed">Nằm giường ≥3 ngày/đại phẫu &lt;12 tuần</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-tender"><label for="w-tender">Đau dọc tĩnh mạch sâu</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-swelling"><label for="w-swelling">Sưng toàn chi</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-calf"><label for="w-calf">Bắp chân to hơn ≥3 cm</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-pitting"><label for="w-pitting">Phù ấn lõm khu trú</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-collateral"><label for="w-collateral">Tuần hoàn bàng hệ</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-prev"><label for="w-prev">Tiền sử DVT</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="w-alt"><label for="w-alt">Chẩn đoán khác khả năng tương đương (−2)</label></div>
+  <button class="calc" data-calc="wells">Tính Wells DVT</button>
+  <div class="result" id="result-wells">---</div>
+</div>
+
+  <!-- NIHSS -->
+<div class="panel" id="panel-nihss">
+  <p class="hint">Nhập tổng điểm của từng mục (tra bảng gốc). Tổng sẽ được cộng tự động.</p>
+  <label>1a. Ý thức (ra lệnh) 0–3</label>
+  <input type="number" id="nih-1a" min="0" max="3" value="0">
+  <label>1b. Ý thức (câu hỏi) 0–2</label>
+  <input type="number" id="nih-1b" min="0" max="2" value="0">
+  <label>1c. Ý thức (mệnh lệnh) 0–2</label>
+  <input type="number" id="nih-1c" min="0" max="2" value="0">
+  <label>2. Gaze 0–2</label>
+  <input type="number" id="nih-2" min="0" max="2" value="0">
+  <label>3. Thị trường 0–3</label>
+  <input type="number" id="nih-3" min="0" max="3" value="0">
+  <label>4. Liệt mặt 0–3</label>
+  <input type="number" id="nih-4" min="0" max="3" value="0">
+  <label>5. Vận động tay (tổng 2 bên) 0–8</label>
+  <input type="number" id="nih-5" min="0" max="8" value="0">
+  <label>6. Vận động chân (tổng 2 bên) 0–8</label>
+  <input type="number" id="nih-6" min="0" max="8" value="0">
+  <label>7. Thất điều chi 0–2</label>
+  <input type="number" id="nih-7" min="0" max="2" value="0">
+  <label>8. Cảm giác 0–2</label>
+  <input type="number" id="nih-8" min="0" max="2" value="0">
+  <label>9. Ngôn ngữ 0–3</label>
+  <input type="number" id="nih-9" min="0" max="3" value="0">
+  <label>10. Nói khó 0–2</label>
+  <input type="number" id="nih-10" min="0" max="2" value="0">
+  <label>11. Lãng quên/không chú ý 0–2</label>
+  <input type="number" id="nih-11" min="0" max="2" value="0">
+  <button class="calc" data-calc="nihss">Tính NIHSS</button>
+  <div class="result" id="result-nihss">---</div>
+</div>
+
+  <!-- ATS -->
+<div class="panel" id="panel-ats">
+  <p class="hint"><strong>Tiêu chuẩn chính (1 là đủ):</strong></p>
+  <div class="checkbox-row"><input type="checkbox" id="ats-major-shock"><label for="ats-major-shock">Sốc nhiễm khuẩn cần vận mạch</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-major-vent"><label for="ats-major-vent">Suy hô hấp cần thở máy</label></div>
+
+  <p class="hint"><strong>Tiêu chuẩn phụ (cần ≥ 3):</strong></p>
+  <div class="checkbox-row"><input type="checkbox" id="ats-rr"><label for="ats-rr">Nhịp thở ≥ 30</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-pf"><label for="ats-pf">PaO₂/FiO₂ ≤ 250</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-multilobar"><label for="ats-multilobar">Thâm nhiễm nhiều thùy</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-confusion"><label for="ats-confusion">Rối loạn ý thức</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-urea"><label for="ats-urea">Urea ≥ 20 mg/dL</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-wbc"><label for="ats-wbc">WBC &lt; 4.000/mm³</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-plt"><label for="ats-plt">Tiểu cầu &lt; 100.000/mm³</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-temp"><label for="ats-temp">Nhiệt độ &lt; 36°C</label></div>
+  <div class="checkbox-row"><input type="checkbox" id="ats-hypo"><label for="ats-hypo">Tụt HA cần bù dịch tích cực</label></div>
+
+  <button class="calc" data-calc="ats">Đánh giá ATS</button>
+  <div class="result" id="result-ats">---</div>
+</div>
+
+<!-- PANEL KHÁNG SINH -->
+<div class="panel" id="panel-abx">
+  <div style="background:#eef6fb; padding:8px; border-radius:4px; margin-bottom:8px;">
+    <strong style="font-size:12px; color:#2c3e50;">1. Tình trạng chức năng thận</strong>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:4px;">
+      <input type="number" id="abx-age" placeholder="Tuổi">
+      <input type="number" id="abx-weight" placeholder="Cân nặng (kg)">
+      <input type="number" id="abx-creat" placeholder="Creatinin (µmol/L)">
+      <select id="abx-sex">
+        <option value="1">Nam</option>
+        <option value="0.85">Nữ</option>
+      </select>
+    </div>
+    <button id="abx-calc-crcl" style="width:100%; padding:5px; margin-top:4px; background:#3498db; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+      Tính CrCl & điền vào ô dưới
+    </button>
+  </div>
+
+  <label>CrCl (mL/phút) — có thể nhập tay</label>
+  <input type="number" id="abx-crcl" placeholder="Ví dụ: 45">
+
+  <label>Phương thức lọc máu</label>
+  <select id="abx-dialysis">
+    <option value="none">Không lọc máu (dùng CrCl)</option>
+    <option value="ihd">IHD (Thẩm tách máu ngắt quãng)</option>
+    <option value="capd">CAPD (Thẩm phân phúc mạc liên tục)</option>
+    <option value="crrt">CRRT (Lọc máu liên tục)</option>
+  </select>
+
+  <label>Chọn kháng sinh</label>
+  <select id="abx-drug"></select>
+
+  <label id="abx-reg-label">Chỉ định / Chế độ liều</label>
+  <select id="abx-regimen"></select>
+
+  <button class="calc" data-calc="abx">Tra cứu liều</button>
+
+  <div class="result" id="result-abx" style="text-align:left; font-weight:normal; font-size:13px;">---</div>
+  <div id="abx-ref" style="margin-top:8px; font-size:11px; color:#555; background:#f4f6f7; padding:8px; border-radius:4px;"></div>
+</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

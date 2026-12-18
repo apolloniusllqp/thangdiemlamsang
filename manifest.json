@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Tính điểm lâm sàng",
+  "version": "2.0",
+  "description": "CrCl, qSOFA, CURB-65, CHA2DS2-VASc, HAS-BLED",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mở bộ tính điểm"
+  }
+}
